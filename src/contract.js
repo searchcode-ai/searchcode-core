@@ -1565,7 +1565,8 @@ export const CUSTOMER_API_TIER_MATRIX = Object.freeze(
       "tech",
       "export",
       "profile",
-      "owner_graph"
+      "owner_graph",
+      "emails"
     ],
     "regex": true,
     "result_depth": null,
@@ -1583,7 +1584,8 @@ export const CUSTOMER_API_TIER_MATRIX = Object.freeze(
       "export",
       "profile",
       "owner_graph",
-      "shop_catalog"
+      "shop_catalog",
+      "emails"
     ],
     "regex": true,
     "result_depth": null,
