@@ -1,7 +1,7 @@
 {
   "name": "@searchcode/core",
   "description": "HTTP client for the searchcode.ai API — search the source code of the public web, identify site technologies, and map operators.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "MIT",
   "type": "module",
   "engines": {

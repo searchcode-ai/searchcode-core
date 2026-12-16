@@ -20,10 +20,13 @@ const routeList = [
     "mcpTool": "search_source",
     "webOperation": null,
     "minTier": "free",
+    "summary": null,
+    "cliCommand": null,
     "params": [
       {
         "name": "q",
         "in": "query",
+        "type": "string",
         "required": true,
         "example": "js.stripe.com/v3",
         "description": "Source substring or bounded literal expression"
@@ -31,6 +34,7 @@ const routeList = [
       {
         "name": "query_kind",
         "in": "query",
+        "type": "string",
         "required": false,
         "example": "literal",
         "description": "literal or regex — regex needs Solo+"
@@ -38,6 +42,7 @@ const routeList = [
       {
         "name": "content_type",
         "in": "query",
+        "type": "string",
         "required": false,
         "example": "js",
         "description": "html, js, css, json, text, or xml"
@@ -45,6 +50,7 @@ const routeList = [
       {
         "name": "site",
         "in": "query",
+        "type": "string",
         "required": false,
         "example": "example.com",
         "description": "Restrict to one registrable domain"
@@ -52,6 +58,7 @@ const routeList = [
       {
         "name": "tld",
         "in": "query",
+        "type": "string",
         "required": false,
         "example": "gov",
         "description": "TLD suffix filter"
@@ -59,6 +66,7 @@ const routeList = [
       {
         "name": "tech",
         "in": "query",
+        "type": "string",
         "required": false,
         "example": "React",
         "description": "Comma list; sites using ALL of these technologies"
@@ -66,6 +74,7 @@ const routeList = [
       {
         "name": "category",
         "in": "query",
+        "type": "string",
         "required": false,
         "example": "analytics",
         "description": "Comma list; sites using ANY of these categories"
@@ -73,30 +82,18 @@ const routeList = [
       {
         "name": "country",
         "in": "query",
+        "type": "string",
         "required": false,
         "example": "CH,DE,PL",
         "description": "ISO country codes from hosting/ccTLD data; matches any listed country (CH = Switzerland, DE = Germany, PL = Poland)."
       },
       {
-        "name": "max_results",
-        "in": "query",
-        "required": false,
-        "example": "200000",
-        "description": "Raise the job's result cap past your plan's depth (Solo+; rows past the depth are priced per page when served)"
-      },
-      {
         "name": "limit",
         "in": "query",
+        "type": "integer",
         "required": false,
         "example": "50",
-        "description": "Page size, clamped by tier result depth"
-      },
-      {
-        "name": "offset",
-        "in": "query",
-        "required": false,
-        "example": "0",
-        "description": "Rank-ordered offset"
+        "description": "Job page size (1-500, at most 10 on Free). Follow the results cursor for subsequent pages."
       }
     ]
   },
@@ -115,10 +112,13 @@ const routeList = [
     "mcpTool": null,
     "webOperation": null,
     "minTier": "free",
+    "summary": null,
+    "cliCommand": null,
     "params": [
       {
         "name": "q",
         "in": "body",
+        "type": "string",
         "required": true,
         "example": "googletagmanager.com/gtag/js",
         "description": "Source substring or literal expression"
@@ -126,6 +126,7 @@ const routeList = [
       {
         "name": "query_kind",
         "in": "body",
+        "type": "string",
         "required": false,
         "example": "literal",
         "description": "literal or regex — regex needs Solo+"
@@ -133,23 +134,18 @@ const routeList = [
       {
         "name": "country",
         "in": "body",
+        "type": "string",
         "required": false,
         "example": "CH,DE,PL",
         "description": "ISO country codes from hosting/ccTLD data; matches any listed country (CH = Switzerland, DE = Germany, PL = Poland). Send a JSON array in API requests."
       },
       {
-        "name": "max_results",
-        "in": "body",
-        "required": false,
-        "example": "200000",
-        "description": "Raise the job's result cap past your plan's depth (Solo+; rows past the depth are priced per page when served)"
-      },
-      {
         "name": "page_size",
         "in": "body",
+        "type": "integer",
         "required": false,
         "example": "50",
-        "description": "1-500, clamped by tier result depth"
+        "description": "Job page size (1-500, at most 10 on Free). Follow the results cursor for subsequent pages."
       }
     ]
   },
@@ -168,10 +164,13 @@ const routeList = [
     "mcpTool": null,
     "webOperation": null,
     "minTier": "free",
+    "summary": null,
+    "cliCommand": null,
     "params": [
       {
         "name": "id",
         "in": "path",
+        "type": "string",
         "required": true,
         "example": "job-3f9c2e81",
         "description": "Search job id from the create response"
@@ -193,10 +192,13 @@ const routeList = [
     "mcpTool": null,
     "webOperation": null,
     "minTier": "free",
+    "summary": null,
+    "cliCommand": null,
     "params": [
       {
         "name": "id",
         "in": "path",
+        "type": "string",
         "required": true,
         "example": "job-3f9c2e81",
         "description": "Search job id to cancel"
@@ -218,10 +220,13 @@ const routeList = [
     "mcpTool": null,
     "webOperation": null,
     "minTier": "free",
+    "summary": null,
+    "cliCommand": null,
     "params": [
       {
         "name": "id",
         "in": "path",
+        "type": "string",
         "required": true,
         "example": "job-3f9c2e81",
         "description": "Search job id"
@@ -239,14 +244,17 @@ const routeList = [
       "feature": "search",
       "credits": 0
     },
-    "npmOperation": null,
-    "mcpTool": null,
+    "npmOperation": "searchResults",
+    "mcpTool": "get_search_results",
     "webOperation": null,
     "minTier": "free",
+    "summary": null,
+    "cliCommand": null,
     "params": [
       {
         "name": "id",
         "in": "path",
+        "type": "string",
         "required": true,
         "example": "job-3f9c2e81",
         "description": "Search job id"
@@ -254,6 +262,7 @@ const routeList = [
       {
         "name": "cursor",
         "in": "query",
+        "type": "string",
         "required": false,
         "example": "",
         "description": "Opaque pagination cursor from the previous page"
@@ -261,9 +270,18 @@ const routeList = [
       {
         "name": "limit",
         "in": "query",
+        "type": "integer",
         "required": false,
         "example": "50",
         "description": "Rows per page"
+      },
+      {
+        "name": "include_headers",
+        "in": "query",
+        "type": "boolean",
+        "required": false,
+        "example": "",
+        "description": "Include each row's raw HTTP response headers, which are left out by default"
       }
     ]
   },
@@ -282,10 +300,13 @@ const routeList = [
     "mcpTool": "facet_count",
     "webOperation": null,
     "minTier": "free",
+    "summary": null,
+    "cliCommand": null,
     "params": [
       {
         "name": "kind",
         "in": "query",
+        "type": "string",
         "required": true,
         "example": "tech",
         "description": "tech, identifier, or request_host"
@@ -293,6 +314,7 @@ const routeList = [
       {
         "name": "signal",
         "in": "query",
+        "type": "string",
         "required": true,
         "example": "google-analytics",
         "description": "Facet value to count: a technology name in any case or its slug, a request host, or an identifier value"
@@ -300,6 +322,7 @@ const routeList = [
       {
         "name": "id_type",
         "in": "query",
+        "type": "string",
         "required": false,
         "example": "ga",
         "description": "Identifier family, required for identifier facets"
@@ -321,38 +344,45 @@ const routeList = [
     "mcpTool": "tech_query",
     "webOperation": null,
     "minTier": "free",
+    "summary": null,
+    "cliCommand": null,
     "params": [
       {
         "name": "name",
         "in": "query",
+        "type": "string",
         "required": false,
         "example": "Google Tag Manager",
-        "description": "Exact technology name"
+        "description": "Technology name in any case, or its slug; lists the sites whose homepage uses it, and says so with list_basis \"homepage\" (\"any_page\" while the homepage index is still being filled: then any crawled page counts). total_sites counts the listed sites, tech_pages each site's crawled pages with it. An unknown one is a 404 UNKNOWN_TECHNOLOGY listing close matches in suggestions, and is not charged"
       },
       {
         "name": "name_slug",
         "in": "query",
+        "type": "string",
         "required": false,
         "example": "google-tag-manager",
-        "description": "Canonical route slug"
+        "description": "Canonical route slug; an unknown slug is a 404 UNKNOWN_TECHNOLOGY with suggestions"
       },
       {
         "name": "category",
         "in": "query",
+        "type": "string",
         "required": false,
         "example": "ecommerce",
-        "description": "Detector category slug (mutually exclusive with name)"
+        "description": "Detector category slug (mutually exclusive with name); matches the category on any crawled page"
       },
       {
         "name": "tech",
         "in": "query",
+        "type": "string",
         "required": false,
         "example": "Klaviyo,Shopify",
-        "description": "Comma list of up to 5 further technologies (names or slugs); a site must use ALL of them in addition to the selection"
+        "description": "Comma list of up to 5 further technologies (names in any case, or slugs); a site's homepage must use ALL of them in addition to the selection. An unknown name is a 404 UNKNOWN_TECHNOLOGY with suggestions"
       },
       {
         "name": "country",
         "in": "query",
+        "type": "string",
         "required": false,
         "example": "CH,DE,PL",
         "description": "Comma-separated ISO country codes from hosting/ccTLD data; matches any listed country (CH = Switzerland, DE = Germany, PL = Poland)."
@@ -360,6 +390,7 @@ const routeList = [
       {
         "name": "limit",
         "in": "query",
+        "type": "integer",
         "required": false,
         "example": "50",
         "description": "Maximum rows"
@@ -367,9 +398,18 @@ const routeList = [
       {
         "name": "offset",
         "in": "query",
+        "type": "integer",
         "required": false,
         "example": "0",
-        "description": "Rank-ordered offset for paging; rows past your plan's result depth cost overage credits on Solo+ (1 per started 100 rows), Free stops at its depth"
+        "description": "Rank-ordered offset for paging; rows past your plan's result depth cost overage credits on Solo+ (1 per started 100 rows). Free stops at its depth: the page that reaches it sets result_cap_reached and more_rows_required_tier, and a page past it is empty, has a null total_sites, and costs nothing"
+      },
+      {
+        "name": "has_emails",
+        "in": "query",
+        "type": "boolean",
+        "required": false,
+        "example": "true",
+        "description": "true keeps only sites with harvested contact emails and returns them on each row (Scale+). Adds 5 credits to the call."
       }
     ]
   },
@@ -387,18 +427,22 @@ const routeList = [
     "npmOperation": "exportTechnology",
     "mcpTool": null,
     "webOperation": null,
-    "minTier": "solo",
+    "minTier": "enterprise",
+    "summary": null,
+    "cliCommand": null,
     "params": [
       {
         "name": "name",
         "in": "query",
+        "type": "string",
         "required": false,
         "example": "Shopify",
-        "description": "Exact technology name (or use name_slug / category)"
+        "description": "Technology name in any case, or its slug (or use name_slug / category); exports the sites whose homepage uses it (any crawled page while the homepage index is still being filled). An unknown one is a 404 UNKNOWN_TECHNOLOGY with suggestions"
       },
       {
         "name": "name_slug",
         "in": "query",
+        "type": "string",
         "required": false,
         "example": "shopify",
         "description": "Canonical technology slug"
@@ -406,20 +450,23 @@ const routeList = [
       {
         "name": "category",
         "in": "query",
+        "type": "string",
         "required": false,
         "example": "ecommerce",
-        "description": "Detector category slug instead of one technology"
+        "description": "Detector category slug instead of one technology; matches the category on any crawled page"
       },
       {
         "name": "tech",
         "in": "query",
+        "type": "string",
         "required": false,
         "example": "Klaviyo",
-        "description": "Comma list of up to 5 further technologies a site must ALSO use"
+        "description": "Comma list of up to 5 further technologies the site's homepage must ALSO use"
       },
       {
         "name": "country",
         "in": "query",
+        "type": "string",
         "required": false,
         "example": "DE,AT,CH",
         "description": "ISO country codes; matches any listed country"
@@ -427,6 +474,7 @@ const routeList = [
       {
         "name": "format",
         "in": "query",
+        "type": "string",
         "required": false,
         "example": "csv",
         "description": "csv (default) or jsonl; rows capped at the plan's export row limit, rows past the result depth cost overage credits"
@@ -448,13 +496,68 @@ const routeList = [
     "mcpTool": "tech_lookup",
     "webOperation": null,
     "minTier": "pro",
+    "summary": null,
+    "cliCommand": null,
     "params": [
       {
         "name": "domain",
         "in": "query",
+        "type": "string",
         "required": true,
         "example": "example.com",
         "description": "Registrable domain to profile"
+      }
+    ]
+  },
+  {
+    "id": "site_list",
+    "path": "/site/list",
+    "scope": "versioned",
+    "method": "GET",
+    "auth": "api_key",
+    "meter": {
+      "action": "site_list",
+      "feature": "profile",
+      "credits": 1
+    },
+    "npmOperation": "siteList",
+    "mcpTool": "site_list",
+    "webOperation": null,
+    "minTier": "pro",
+    "summary": null,
+    "cliCommand": null,
+    "params": [
+      {
+        "name": "domain",
+        "in": "query",
+        "type": "string",
+        "required": true,
+        "example": "example.com",
+        "description": "Registrable domain whose list to page"
+      },
+      {
+        "name": "list",
+        "in": "query",
+        "type": "string",
+        "required": true,
+        "example": "subdomains",
+        "description": "Which profile list: subdomains, request_hosts, pages, or emails (emails need Scale)"
+      },
+      {
+        "name": "limit",
+        "in": "query",
+        "type": "integer",
+        "required": false,
+        "example": "100",
+        "description": "Maximum rows per page (1-500)"
+      },
+      {
+        "name": "offset",
+        "in": "query",
+        "type": "integer",
+        "required": false,
+        "example": "0",
+        "description": "Offset for paging; follow next_offset. Rows past your plan's result depth cost overage credits (1 per started 100 rows)"
       }
     ]
   },
@@ -473,10 +576,13 @@ const routeList = [
     "mcpTool": "read_source",
     "webOperation": null,
     "minTier": "pro",
+    "summary": null,
+    "cliCommand": null,
     "params": [
       {
         "name": "blob_hash",
         "in": "path",
+        "type": "string",
         "required": true,
         "example": "3f9c2e81ab6d4c07e9a1b2c3d4e5f60718293a4b5c6d7e8f9a0b1c2d3e4f5061",
         "description": "The 64-character blob hash of a search hit"
@@ -484,6 +590,7 @@ const routeList = [
       {
         "name": "content_type",
         "in": "query",
+        "type": "string",
         "required": true,
         "example": "html",
         "description": "The hit's content type: html, js, css, json, text, or xml"
@@ -505,10 +612,13 @@ const routeList = [
     "mcpTool": "owner_graph",
     "webOperation": null,
     "minTier": "pro",
+    "summary": null,
+    "cliCommand": null,
     "params": [
       {
         "name": "id",
         "in": "query",
+        "type": "string",
         "required": true,
         "example": "UA-7870337-1",
         "description": "Tracker/ad account id to resolve"
@@ -516,6 +626,7 @@ const routeList = [
       {
         "name": "id_type",
         "in": "query",
+        "type": "string",
         "required": true,
         "example": "ga",
         "description": "Identifier family: ga, ga4, gtm, adsense, fb_pixel, google_ads, hotjar, mixpanel, segment, clarity, yandex_metrica"
@@ -523,9 +634,18 @@ const routeList = [
       {
         "name": "limit",
         "in": "query",
+        "type": "integer",
         "required": false,
         "example": "50",
-        "description": "Maximum domains"
+        "description": "Maximum domains per page (1-500)"
+      },
+      {
+        "name": "offset",
+        "in": "query",
+        "type": "integer",
+        "required": false,
+        "example": "0",
+        "description": "Rank-ordered offset for paging; follow next_offset. Rows past your plan's result depth cost overage credits (1 per started 100 rows)"
       }
     ]
   },
@@ -544,10 +664,13 @@ const routeList = [
     "mcpTool": "browse_domains",
     "webOperation": null,
     "minTier": "free",
+    "summary": null,
+    "cliCommand": null,
     "params": [
       {
         "name": "q",
         "in": "query",
+        "type": "string",
         "required": false,
         "example": "stripe",
         "description": "Substring of the registrable domain (3+ chars)"
@@ -555,6 +678,7 @@ const routeList = [
       {
         "name": "tld",
         "in": "query",
+        "type": "string",
         "required": false,
         "example": "com",
         "description": "TLD suffix filter"
@@ -562,13 +686,15 @@ const routeList = [
       {
         "name": "tech",
         "in": "query",
+        "type": "string",
         "required": false,
         "example": "React",
-        "description": "Restrict to sites using this technology"
+        "description": "Restrict to sites using this one technology (name in any case, or slug); an unknown one is a 404 UNKNOWN_TECHNOLOGY listing close matches in suggestions, and is not charged. A comma list is a 400 INVALID_TECHNOLOGY_FILTER: use /tech?name=A&tech=B,C to require several"
       },
       {
         "name": "country",
         "in": "query",
+        "type": "string",
         "required": false,
         "example": "CH,DE,PL",
         "description": "Comma-separated ISO country codes from hosting/ccTLD data; matches any listed country (CH = Switzerland, DE = Germany, PL = Poland)."
@@ -576,6 +702,7 @@ const routeList = [
       {
         "name": "sort",
         "in": "query",
+        "type": "string",
         "required": false,
         "example": "rank",
         "description": "Only rank is supported"
@@ -583,6 +710,7 @@ const routeList = [
       {
         "name": "limit",
         "in": "query",
+        "type": "integer",
         "required": false,
         "example": "50",
         "description": "Page size"
@@ -590,16 +718,26 @@ const routeList = [
       {
         "name": "offset",
         "in": "query",
+        "type": "integer",
         "required": false,
         "example": "0",
-        "description": "Row offset into the ordered result. Honoured at any depth (never clamped), but the cost of an offset page grows with its depth; walk deep result sets with cursor instead."
+        "description": "Row offset into the rank-ordered result. Free, Solo and Pro read only the first result_cap rows: the page that reaches the cap sets result_cap_reached and more_rows_required_tier, and a page past it is empty, has a null total, and costs nothing. Scale and Enterprise read at any depth; an offset page gets slower the deeper it starts, so walk deep result sets with cursor instead."
       },
       {
         "name": "cursor",
         "in": "query",
+        "type": "string",
         "required": false,
         "example": "",
-        "description": "Opaque next_cursor / previous_cursor from a previous page. A cursor page costs the same at any depth and takes precedence over offset. Read has_more and next_cursor to detect the end, never the page size."
+        "description": "Opaque next_cursor / previous_cursor from a previous page (Scale and Enterprise; capped plans page by offset). A cursor page costs the same at any depth and takes precedence over offset. The list ends when has_more is false; result_cap_reached says whether your plan's depth ended it rather than the data. Never infer the end from the page size."
+      },
+      {
+        "name": "has_emails",
+        "in": "query",
+        "type": "boolean",
+        "required": false,
+        "example": "true",
+        "description": "true keeps only domains with harvested contact emails (Scale+); the total becomes an estimate. Adds 5 credits to the call."
       }
     ]
   },
@@ -618,10 +756,13 @@ const routeList = [
     "mcpTool": "list_shops",
     "webOperation": null,
     "minTier": "enterprise",
+    "summary": null,
+    "cliCommand": null,
     "params": [
       {
         "name": "q",
         "in": "query",
+        "type": "string",
         "required": false,
         "example": "example",
         "description": "Case-insensitive domain substring, 3–253 characters: letters, digits, hyphens, dots, or underscores; no consecutive dots, URLs, spaces, or wildcards. Omit to browse all shops. Search product titles with /shop/products instead."
@@ -629,6 +770,7 @@ const routeList = [
       {
         "name": "country",
         "in": "query",
+        "type": "string",
         "required": false,
         "example": "CH,DE,PL",
         "description": "ISO country codes from hosting/ccTLD data; matches any listed country (CH = Switzerland, DE = Germany, PL = Poland)."
@@ -636,6 +778,7 @@ const routeList = [
       {
         "name": "limit",
         "in": "query",
+        "type": "integer",
         "required": false,
         "example": "50",
         "description": "Page size"
@@ -643,6 +786,7 @@ const routeList = [
       {
         "name": "offset",
         "in": "query",
+        "type": "integer",
         "required": false,
         "example": "0",
         "description": "Row offset into the ordered result. Honoured at any depth (never clamped), but the cost of an offset page grows with its depth; walk deep result sets with cursor instead."
@@ -650,6 +794,7 @@ const routeList = [
       {
         "name": "cursor",
         "in": "query",
+        "type": "string",
         "required": false,
         "example": "",
         "description": "Opaque next_cursor / previous_cursor from a previous page. A cursor page costs the same at any depth and takes precedence over offset. Read has_more and next_cursor to detect the end, never the page size."
@@ -671,6 +816,8 @@ const routeList = [
     "mcpTool": "shop_stats",
     "webOperation": null,
     "minTier": "enterprise",
+    "summary": null,
+    "cliCommand": null,
     "params": []
   },
   {
@@ -688,10 +835,13 @@ const routeList = [
     "mcpTool": "shop_products",
     "webOperation": null,
     "minTier": "enterprise",
+    "summary": null,
+    "cliCommand": null,
     "params": [
       {
         "name": "domain",
         "in": "query",
+        "type": "string",
         "required": false,
         "example": "example.com",
         "description": "One shop's registrable domain; omit to browse all"
@@ -699,6 +849,7 @@ const routeList = [
       {
         "name": "q",
         "in": "query",
+        "type": "string",
         "required": false,
         "example": "widget",
         "description": "Case-insensitive substring on the product title"
@@ -706,6 +857,7 @@ const routeList = [
       {
         "name": "vendor",
         "in": "query",
+        "type": "string",
         "required": false,
         "example": "Samsung",
         "description": "Exact vendor (brand) string as the storefront publishes it"
@@ -713,6 +865,7 @@ const routeList = [
       {
         "name": "country",
         "in": "query",
+        "type": "string",
         "required": false,
         "example": "CH,DE,PL",
         "description": "ISO country codes from hosting/ccTLD data; matches any listed country (CH = Switzerland, DE = Germany, PL = Poland)."
@@ -720,6 +873,7 @@ const routeList = [
       {
         "name": "limit",
         "in": "query",
+        "type": "integer",
         "required": false,
         "example": "50",
         "description": "Page size"
@@ -727,6 +881,7 @@ const routeList = [
       {
         "name": "offset",
         "in": "query",
+        "type": "integer",
         "required": false,
         "example": "0",
         "description": "Row offset into the ordered result. Honoured at any depth (never clamped), but the cost of an offset page grows with its depth; walk deep result sets with cursor instead."
@@ -734,6 +889,7 @@ const routeList = [
       {
         "name": "cursor",
         "in": "query",
+        "type": "string",
         "required": false,
         "example": "",
         "description": "Opaque next_cursor / previous_cursor from a previous page. A cursor page costs the same at any depth and takes precedence over offset. Read has_more and next_cursor to detect the end, never the page size."
@@ -755,10 +911,13 @@ const routeList = [
     "mcpTool": null,
     "webOperation": null,
     "minTier": "enterprise",
+    "summary": null,
+    "cliCommand": null,
     "params": [
       {
         "name": "platform",
         "in": "query",
+        "type": "string",
         "required": true,
         "example": "wix",
         "description": "Catalog platform ID: shopify, woocommerce, magento, wix, prestashop, shopware, bigcommerce, squarespace, opencart, bitrix, shoptet, ecwid, lightspeed, eccube, or bigcartel. Returns verified storefronts, including confirmed empty shops, with explicit coverage and freshness."
@@ -766,6 +925,7 @@ const routeList = [
       {
         "name": "domain",
         "in": "query",
+        "type": "string",
         "required": false,
         "example": "example.com",
         "description": "Exact lower-case registrable domain; multiple tenant storefronts remain separate."
@@ -773,6 +933,7 @@ const routeList = [
       {
         "name": "cursor",
         "in": "query",
+        "type": "string",
         "required": false,
         "example": "",
         "description": "Opaque next_cursor from the previous page; reuse the same filters. Pages reflect current observations, not a frozen catalog view."
@@ -780,6 +941,7 @@ const routeList = [
       {
         "name": "limit",
         "in": "query",
+        "type": "integer",
         "required": false,
         "example": "50",
         "description": "Candidate window size, 1–200 (default 50). Only verified shops are returned; a page may be empty and still have next_cursor. Continue until next_cursor is null. No global total or offset."
@@ -801,10 +963,13 @@ const routeList = [
     "mcpTool": null,
     "webOperation": null,
     "minTier": "enterprise",
+    "summary": null,
+    "cliCommand": null,
     "params": [
       {
         "name": "platform",
         "in": "query",
+        "type": "string",
         "required": true,
         "example": "wix",
         "description": "Exact platform from /shops/discovery."
@@ -812,6 +977,7 @@ const routeList = [
       {
         "name": "domain",
         "in": "query",
+        "type": "string",
         "required": true,
         "example": "example.com",
         "description": "Exact reg_domain from /shops/discovery."
@@ -819,6 +985,7 @@ const routeList = [
       {
         "name": "shop_key",
         "in": "query",
+        "type": "string",
         "required": true,
         "example": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
         "description": "Full 64-character storefront/scope key from /shops/discovery; a domain alone is not a shop identity. Returns raw string IDs, embedded offers and nullable source timestamps. Offers can include an optional observed title for an associated item; missing titles are omitted. Optional tax_included describes the observed price basis: true includes tax, false excludes tax, absence means unknown; it is not a tax calculation. Aggregate offers retain price/high_price bounds and do not establish individual variant prices. Money amount_minor is a decimal string with explicit currency and exponent, not fixed cents."
@@ -826,6 +993,7 @@ const routeList = [
       {
         "name": "cursor",
         "in": "query",
+        "type": "string",
         "required": false,
         "example": "",
         "description": "next_cursor from the previous page of the same storefront. Partial refreshes preserve older products until a complete same-scope run establishes absence."
@@ -833,6 +1001,7 @@ const routeList = [
       {
         "name": "limit",
         "in": "query",
+        "type": "integer",
         "required": false,
         "example": "100",
         "description": "Product-key window size, 1–200 (default 100). Inactive products are omitted; empty pages can have next_cursor. Continue until next_cursor is null to export normalized products. Legacy /shop/products remains unchanged."
@@ -854,10 +1023,13 @@ const routeList = [
     "mcpTool": null,
     "webOperation": null,
     "minTier": "enterprise",
+    "summary": null,
+    "cliCommand": null,
     "params": [
       {
         "name": "platform",
         "in": "query",
+        "type": "string",
         "required": true,
         "example": "wix",
         "description": "Exact platform from the verified catalog response."
@@ -865,6 +1037,7 @@ const routeList = [
       {
         "name": "domain",
         "in": "query",
+        "type": "string",
         "required": true,
         "example": "example.com",
         "description": "Exact reg_domain of the verified storefront."
@@ -872,6 +1045,7 @@ const routeList = [
       {
         "name": "shop_key",
         "in": "query",
+        "type": "string",
         "required": true,
         "example": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
         "description": "Exact storefront/scope key; a domain alone is not a shop identity."
@@ -879,6 +1053,7 @@ const routeList = [
       {
         "name": "product_key",
         "in": "query",
+        "type": "string",
         "required": true,
         "example": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
         "description": "Exact product_key of a document_v1 catalog item."
@@ -886,6 +1061,7 @@ const routeList = [
       {
         "name": "run_id",
         "in": "query",
+        "type": "string",
         "required": true,
         "example": "42",
         "description": "Exact positive run ID as decimal text. Superseded references return 409; restart from the current catalog."
@@ -893,6 +1069,7 @@ const routeList = [
       {
         "name": "document_key",
         "in": "query",
+        "type": "string",
         "required": true,
         "example": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
         "description": "Exact item.document.document key. Only the current completed product reference is readable; pending upload parts are not exposed."
@@ -900,6 +1077,7 @@ const routeList = [
       {
         "name": "cursor",
         "in": "query",
+        "type": "string",
         "required": false,
         "example": "",
         "description": "Signed next_cursor from the previous page; reuse all identity parameters. Null next_cursor and complete=true mean the full manifest commitment has been verified. Key rotation invalidates old cursors; restart without a cursor."
@@ -907,6 +1085,7 @@ const routeList = [
       {
         "name": "limit",
         "in": "query",
+        "type": "integer",
         "required": false,
         "example": "4",
         "description": "Part count 1–8, default 4. Each part is at most 256 KiB before hex encoding. Concatenate decoded data_hex bytes in ordinal order before UTF-8/JSON decoding; parts can split characters or JSON tokens. Manifest byte/part counts, run IDs, offer counts and ordinals are decimal strings. Money in the reconstructed document is already decimal minor strings with explicit currency/exponent. No automatic whole-document buffering is performed by the npm helper."
@@ -928,7 +1107,26 @@ const routeList = [
     "mcpTool": null,
     "webOperation": null,
     "minTier": "free",
-    "params": []
+    "summary": null,
+    "cliCommand": null,
+    "params": [
+      {
+        "name": "limit",
+        "in": "query",
+        "type": "integer",
+        "required": false,
+        "example": "500",
+        "description": "Technologies per page (1-1000, default 500)"
+      },
+      {
+        "name": "offset",
+        "in": "query",
+        "type": "integer",
+        "required": false,
+        "example": "0",
+        "description": "Offset into the catalog; follow next_offset"
+      }
+    ]
   },
   {
     "id": "tech_catalog_grouped",
@@ -945,7 +1143,34 @@ const routeList = [
     "mcpTool": null,
     "webOperation": null,
     "minTier": "free",
-    "params": []
+    "summary": null,
+    "cliCommand": null,
+    "params": [
+      {
+        "name": "category",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "example": "analytics",
+        "description": "Page through one category band; omit for the band overview"
+      },
+      {
+        "name": "limit",
+        "in": "query",
+        "type": "integer",
+        "required": false,
+        "example": "25",
+        "description": "Technologies per band in the overview (default 25), or per page with category (default 500); max 1000"
+      },
+      {
+        "name": "offset",
+        "in": "query",
+        "type": "integer",
+        "required": false,
+        "example": "0",
+        "description": "Offset into the band when category is set; follow next_offset"
+      }
+    ]
   },
   {
     "id": "tech_metadata",
@@ -962,13 +1187,32 @@ const routeList = [
     "mcpTool": null,
     "webOperation": null,
     "minTier": "free",
+    "summary": null,
+    "cliCommand": null,
     "params": [
       {
         "name": "name",
         "in": "query",
+        "type": "string",
         "required": false,
         "example": "React",
-        "description": "One technology by name (any case) or route slug; omit for the whole catalog"
+        "description": "One technology by name (any case) or route slug; omit to page through the catalog"
+      },
+      {
+        "name": "limit",
+        "in": "query",
+        "type": "integer",
+        "required": false,
+        "example": "500",
+        "description": "Technologies per page when name is omitted (1-1000, default 500)"
+      },
+      {
+        "name": "offset",
+        "in": "query",
+        "type": "integer",
+        "required": false,
+        "example": "0",
+        "description": "Offset into the catalog; follow next_offset"
       }
     ]
   },
@@ -987,7 +1231,26 @@ const routeList = [
     "mcpTool": null,
     "webOperation": null,
     "minTier": "free",
-    "params": []
+    "summary": null,
+    "cliCommand": null,
+    "params": [
+      {
+        "name": "limit",
+        "in": "query",
+        "type": "integer",
+        "required": false,
+        "example": "40",
+        "description": "TLDs per page (1-1000, default 40)"
+      },
+      {
+        "name": "offset",
+        "in": "query",
+        "type": "integer",
+        "required": false,
+        "example": "0",
+        "description": "Offset into the catalog; follow next_offset"
+      }
+    ]
   },
   {
     "id": "filter_manifest",
@@ -1004,6 +1267,8 @@ const routeList = [
     "mcpTool": null,
     "webOperation": null,
     "minTier": "free",
+    "summary": null,
+    "cliCommand": null,
     "params": []
   },
   {
@@ -1017,6 +1282,8 @@ const routeList = [
     "mcpTool": null,
     "webOperation": "getPreviewConfig",
     "minTier": null,
+    "summary": null,
+    "cliCommand": null,
     "params": null
   },
   {
@@ -1030,6 +1297,8 @@ const routeList = [
     "mcpTool": null,
     "webOperation": "previewSession",
     "minTier": null,
+    "summary": null,
+    "cliCommand": null,
     "params": null
   },
   {
@@ -1043,6 +1312,23 @@ const routeList = [
     "mcpTool": null,
     "webOperation": "previewSearch",
     "minTier": null,
+    "summary": null,
+    "cliCommand": null,
+    "params": null
+  },
+  {
+    "id": "tech_preview",
+    "path": "/preview/tech",
+    "scope": "versioned",
+    "method": "POST",
+    "auth": "public",
+    "meter": null,
+    "npmOperation": null,
+    "mcpTool": null,
+    "webOperation": "previewTech",
+    "minTier": null,
+    "summary": null,
+    "cliCommand": null,
     "params": null
   },
   {
@@ -1056,6 +1342,8 @@ const routeList = [
     "mcpTool": null,
     "webOperation": "getApiCapabilities",
     "minTier": null,
+    "summary": null,
+    "cliCommand": null,
     "params": null
   },
   {
@@ -1069,6 +1357,38 @@ const routeList = [
     "mcpTool": null,
     "webOperation": "signup",
     "minTier": null,
+    "summary": null,
+    "cliCommand": null,
+    "params": null
+  },
+  {
+    "id": "email_verify",
+    "path": "/auth/verify",
+    "scope": "versioned",
+    "method": "POST",
+    "auth": "public",
+    "meter": null,
+    "npmOperation": null,
+    "mcpTool": null,
+    "webOperation": "verifyEmail",
+    "minTier": null,
+    "summary": null,
+    "cliCommand": null,
+    "params": null
+  },
+  {
+    "id": "email_verify_resend",
+    "path": "/auth/verify/resend",
+    "scope": "versioned",
+    "method": "POST",
+    "auth": "public",
+    "meter": null,
+    "npmOperation": null,
+    "mcpTool": null,
+    "webOperation": "resendVerification",
+    "minTier": null,
+    "summary": null,
+    "cliCommand": null,
     "params": null
   },
   {
@@ -1082,6 +1402,8 @@ const routeList = [
     "mcpTool": null,
     "webOperation": "login",
     "minTier": null,
+    "summary": null,
+    "cliCommand": null,
     "params": null
   },
   {
@@ -1095,6 +1417,8 @@ const routeList = [
     "mcpTool": null,
     "webOperation": "logout",
     "minTier": null,
+    "summary": null,
+    "cliCommand": null,
     "params": null
   },
   {
@@ -1108,6 +1432,8 @@ const routeList = [
     "mcpTool": null,
     "webOperation": "changePassword",
     "minTier": null,
+    "summary": null,
+    "cliCommand": null,
     "params": null
   },
   {
@@ -1121,6 +1447,8 @@ const routeList = [
     "mcpTool": null,
     "webOperation": "resetPassword",
     "minTier": null,
+    "summary": null,
+    "cliCommand": null,
     "params": null
   },
   {
@@ -1134,6 +1462,8 @@ const routeList = [
     "mcpTool": null,
     "webOperation": "resolveInvitation",
     "minTier": null,
+    "summary": null,
+    "cliCommand": null,
     "params": null
   },
   {
@@ -1147,6 +1477,8 @@ const routeList = [
     "mcpTool": null,
     "webOperation": "acceptInvitation",
     "minTier": null,
+    "summary": null,
+    "cliCommand": null,
     "params": null
   },
   {
@@ -1160,6 +1492,8 @@ const routeList = [
     "mcpTool": null,
     "webOperation": "getMe",
     "minTier": null,
+    "summary": null,
+    "cliCommand": null,
     "params": null
   },
   {
@@ -1173,6 +1507,8 @@ const routeList = [
     "mcpTool": null,
     "webOperation": "getOrganization",
     "minTier": null,
+    "summary": null,
+    "cliCommand": null,
     "params": null
   },
   {
@@ -1186,6 +1522,8 @@ const routeList = [
     "mcpTool": null,
     "webOperation": "updateOrganization",
     "minTier": null,
+    "summary": null,
+    "cliCommand": null,
     "params": null
   },
   {
@@ -1199,6 +1537,8 @@ const routeList = [
     "mcpTool": null,
     "webOperation": "getMembers",
     "minTier": null,
+    "summary": null,
+    "cliCommand": null,
     "params": null
   },
   {
@@ -1212,6 +1552,8 @@ const routeList = [
     "mcpTool": null,
     "webOperation": "updateMemberRole",
     "minTier": null,
+    "summary": null,
+    "cliCommand": null,
     "params": null
   },
   {
@@ -1225,6 +1567,8 @@ const routeList = [
     "mcpTool": null,
     "webOperation": "removeMember",
     "minTier": null,
+    "summary": null,
+    "cliCommand": null,
     "params": null
   },
   {
@@ -1238,6 +1582,8 @@ const routeList = [
     "mcpTool": null,
     "webOperation": "getInvitations",
     "minTier": null,
+    "summary": null,
+    "cliCommand": null,
     "params": null
   },
   {
@@ -1251,6 +1597,8 @@ const routeList = [
     "mcpTool": null,
     "webOperation": "createInvitation",
     "minTier": null,
+    "summary": null,
+    "cliCommand": null,
     "params": null
   },
   {
@@ -1264,6 +1612,8 @@ const routeList = [
     "mcpTool": null,
     "webOperation": "revokeInvitation",
     "minTier": null,
+    "summary": null,
+    "cliCommand": null,
     "params": null
   },
   {
@@ -1277,6 +1627,8 @@ const routeList = [
     "mcpTool": null,
     "webOperation": "transferOwnership",
     "minTier": null,
+    "summary": null,
+    "cliCommand": null,
     "params": null
   },
   {
@@ -1290,6 +1642,8 @@ const routeList = [
     "mcpTool": null,
     "webOperation": "getOrganizationUsage",
     "minTier": null,
+    "summary": null,
+    "cliCommand": null,
     "params": null
   },
   {
@@ -1303,6 +1657,8 @@ const routeList = [
     "mcpTool": null,
     "webOperation": null,
     "minTier": null,
+    "summary": null,
+    "cliCommand": null,
     "params": null
   },
   {
@@ -1316,6 +1672,8 @@ const routeList = [
     "mcpTool": null,
     "webOperation": "createOrganizationKey",
     "minTier": null,
+    "summary": null,
+    "cliCommand": null,
     "params": null
   },
   {
@@ -1329,6 +1687,8 @@ const routeList = [
     "mcpTool": null,
     "webOperation": "revokeOrganizationKey",
     "minTier": null,
+    "summary": null,
+    "cliCommand": null,
     "params": null
   },
   {
@@ -1342,6 +1702,8 @@ const routeList = [
     "mcpTool": null,
     "webOperation": "getBilling",
     "minTier": null,
+    "summary": null,
+    "cliCommand": null,
     "params": null
   },
   {
@@ -1355,6 +1717,8 @@ const routeList = [
     "mcpTool": null,
     "webOperation": "startCheckout",
     "minTier": null,
+    "summary": null,
+    "cliCommand": null,
     "params": null
   },
   {
@@ -1368,6 +1732,8 @@ const routeList = [
     "mcpTool": null,
     "webOperation": "startTopup",
     "minTier": null,
+    "summary": null,
+    "cliCommand": null,
     "params": null
   },
   {
@@ -1381,6 +1747,8 @@ const routeList = [
     "mcpTool": null,
     "webOperation": "getCheckoutStatus",
     "minTier": null,
+    "summary": null,
+    "cliCommand": null,
     "params": null
   },
   {
@@ -1394,6 +1762,8 @@ const routeList = [
     "mcpTool": null,
     "webOperation": "changeBillingTier",
     "minTier": null,
+    "summary": null,
+    "cliCommand": null,
     "params": null
   },
   {
@@ -1407,6 +1777,8 @@ const routeList = [
     "mcpTool": null,
     "webOperation": "openBillingPortal",
     "minTier": null,
+    "summary": null,
+    "cliCommand": null,
     "params": null
   },
   {
@@ -1420,6 +1792,8 @@ const routeList = [
     "mcpTool": null,
     "webOperation": null,
     "minTier": null,
+    "summary": null,
+    "cliCommand": null,
     "params": null
   },
   {
@@ -1433,6 +1807,8 @@ const routeList = [
     "mcpTool": null,
     "webOperation": "getAccount",
     "minTier": null,
+    "summary": null,
+    "cliCommand": null,
     "params": null
   },
   {
@@ -1446,6 +1822,8 @@ const routeList = [
     "mcpTool": null,
     "webOperation": "createKey",
     "minTier": null,
+    "summary": null,
+    "cliCommand": null,
     "params": null
   },
   {
@@ -1459,6 +1837,8 @@ const routeList = [
     "mcpTool": null,
     "webOperation": "revokeKey",
     "minTier": null,
+    "summary": null,
+    "cliCommand": null,
     "params": null
   },
   {
@@ -1472,6 +1852,8 @@ const routeList = [
     "mcpTool": null,
     "webOperation": null,
     "minTier": null,
+    "summary": null,
+    "cliCommand": null,
     "params": null
   },
   {
@@ -1485,6 +1867,8 @@ const routeList = [
     "mcpTool": null,
     "webOperation": null,
     "minTier": null,
+    "summary": null,
+    "cliCommand": null,
     "params": null
   },
   {
@@ -1498,7 +1882,811 @@ const routeList = [
     "mcpTool": null,
     "webOperation": null,
     "minTier": null,
+    "summary": null,
+    "cliCommand": null,
     "params": null
+  },
+  {
+    "id": "places_v1_find_place",
+    "path": "/places/v1/findplacefromtext",
+    "scope": "versioned",
+    "method": "GET",
+    "auth": "api_key",
+    "meter": {
+      "action": "places_v1",
+      "feature": "places",
+      "credits": 0.4
+    },
+    "npmOperation": "placesV1FindPlace",
+    "mcpTool": "places_v1_find_place",
+    "webOperation": null,
+    "minTier": "free",
+    "summary": "Find a place from a name, address or phone number (Places Legacy-compatible).",
+    "cliCommand": "places-v1-find-place",
+    "params": [
+      {
+        "name": "input",
+        "in": "query",
+        "type": "string",
+        "required": true,
+        "example": "Museum of Contemporary Art Australia",
+        "description": "Text to search: a name, address or phone number"
+      },
+      {
+        "name": "inputtype",
+        "in": "query",
+        "type": "string",
+        "required": true,
+        "example": "textquery",
+        "description": "textquery or phonenumber"
+      },
+      {
+        "name": "fields",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "example": "place_id,name,formatted_address,geometry",
+        "description": "Comma list of fields to return (Legacy field names)"
+      },
+      {
+        "name": "locationbias",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "example": "circle:2000@-33.86,151.20",
+        "description": "Prefer results near this point, circle or rectangle"
+      },
+      {
+        "name": "language",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "example": "en",
+        "description": "Result language code"
+      }
+    ]
+  },
+  {
+    "id": "places_v1_text_search",
+    "path": "/places/v1/textsearch",
+    "scope": "versioned",
+    "method": "GET",
+    "auth": "api_key",
+    "meter": {
+      "action": "places_v1",
+      "feature": "places",
+      "credits": 0.4
+    },
+    "npmOperation": "placesV1TextSearch",
+    "mcpTool": "places_v1_text_search",
+    "webOperation": null,
+    "minTier": "free",
+    "summary": "Search places by free-text query, up to 20 results per page (Places Legacy-compatible).",
+    "cliCommand": "places-v1-text-search",
+    "params": [
+      {
+        "name": "query",
+        "in": "query",
+        "type": "string",
+        "required": true,
+        "example": "coffee in Vienna",
+        "description": "Free-text search, e.g. 'pizza in New York'"
+      },
+      {
+        "name": "location",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "example": "48.2082,16.3738",
+        "description": "Bias results around lat,lng"
+      },
+      {
+        "name": "radius",
+        "in": "query",
+        "type": "integer",
+        "required": false,
+        "example": "5000",
+        "description": "Bias radius in metres"
+      },
+      {
+        "name": "type",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "example": "cafe",
+        "description": "Restrict to one place type"
+      },
+      {
+        "name": "language",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "example": "en",
+        "description": "Result language code"
+      },
+      {
+        "name": "region",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "example": "at",
+        "description": "Region code bias (ccTLD)"
+      },
+      {
+        "name": "opennow",
+        "in": "query",
+        "type": "boolean",
+        "required": false,
+        "example": "true",
+        "description": "Only places open now"
+      },
+      {
+        "name": "pagetoken",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "example": "",
+        "description": "next_page_token from a previous page"
+      }
+    ]
+  },
+  {
+    "id": "places_v1_nearby_search",
+    "path": "/places/v1/nearbysearch",
+    "scope": "versioned",
+    "method": "GET",
+    "auth": "api_key",
+    "meter": {
+      "action": "places_v1",
+      "feature": "places",
+      "credits": 0.4
+    },
+    "npmOperation": "placesV1NearbySearch",
+    "mcpTool": "places_v1_nearby_search",
+    "webOperation": null,
+    "minTier": "free",
+    "summary": "List places near a point, filtered by keyword or type (Places Legacy-compatible).",
+    "cliCommand": "places-v1-nearby-search",
+    "params": [
+      {
+        "name": "location",
+        "in": "query",
+        "type": "string",
+        "required": true,
+        "example": "48.2082,16.3738",
+        "description": "Centre point as lat,lng"
+      },
+      {
+        "name": "radius",
+        "in": "query",
+        "type": "integer",
+        "required": false,
+        "example": "1500",
+        "description": "Search radius in metres (required unless rankby=distance)"
+      },
+      {
+        "name": "keyword",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "example": "vegan",
+        "description": "Term matched against names, types and content"
+      },
+      {
+        "name": "type",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "example": "restaurant",
+        "description": "Restrict to one place type"
+      },
+      {
+        "name": "rankby",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "example": "prominence",
+        "description": "prominence or distance"
+      },
+      {
+        "name": "language",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "example": "en",
+        "description": "Result language code"
+      },
+      {
+        "name": "pagetoken",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "example": "",
+        "description": "next_page_token from a previous page"
+      }
+    ]
+  },
+  {
+    "id": "places_v1_details",
+    "path": "/places/v1/details",
+    "scope": "versioned",
+    "method": "GET",
+    "auth": "api_key",
+    "meter": {
+      "action": "places_v1",
+      "feature": "places",
+      "credits": 0.4
+    },
+    "npmOperation": "placesV1Details",
+    "mcpTool": "places_v1_details",
+    "webOperation": null,
+    "minTier": "free",
+    "summary": "Get full details for one place by place_id (Places Legacy-compatible).",
+    "cliCommand": "places-v1-details",
+    "params": [
+      {
+        "name": "place_id",
+        "in": "query",
+        "type": "string",
+        "required": true,
+        "example": "ChIJN1t_tDeuEmsRUsoyG83frY4",
+        "description": "Place ID from a search result"
+      },
+      {
+        "name": "fields",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "example": "name,formatted_address,international_phone_number,website,rating",
+        "description": "Comma list of fields to return (Legacy field names)"
+      },
+      {
+        "name": "language",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "example": "en",
+        "description": "Result language code"
+      },
+      {
+        "name": "region",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "example": "au",
+        "description": "Region code for formatting"
+      },
+      {
+        "name": "sessiontoken",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "example": "",
+        "description": "Autocomplete session token"
+      }
+    ]
+  },
+  {
+    "id": "places_v1_autocomplete",
+    "path": "/places/v1/autocomplete",
+    "scope": "versioned",
+    "method": "GET",
+    "auth": "api_key",
+    "meter": {
+      "action": "places_v1",
+      "feature": "places",
+      "credits": 0.4
+    },
+    "npmOperation": "placesV1Autocomplete",
+    "mcpTool": "places_v1_autocomplete",
+    "webOperation": null,
+    "minTier": "free",
+    "summary": "Place predictions for a partial input, for search-as-you-type (Places Legacy-compatible).",
+    "cliCommand": "places-v1-autocomplete",
+    "params": [
+      {
+        "name": "input",
+        "in": "query",
+        "type": "string",
+        "required": true,
+        "example": "Stephansp",
+        "description": "Partial text typed so far"
+      },
+      {
+        "name": "location",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "example": "48.2082,16.3738",
+        "description": "Bias predictions around lat,lng"
+      },
+      {
+        "name": "radius",
+        "in": "query",
+        "type": "integer",
+        "required": false,
+        "example": "10000",
+        "description": "Bias radius in metres"
+      },
+      {
+        "name": "types",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "example": "establishment",
+        "description": "Restrict prediction types"
+      },
+      {
+        "name": "components",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "example": "country:at",
+        "description": "Restrict to countries, e.g. country:at|country:de"
+      },
+      {
+        "name": "language",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "example": "en",
+        "description": "Result language code"
+      },
+      {
+        "name": "sessiontoken",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "example": "",
+        "description": "Session token grouping keystrokes"
+      }
+    ]
+  },
+  {
+    "id": "places_v1_query_autocomplete",
+    "path": "/places/v1/queryautocomplete",
+    "scope": "versioned",
+    "method": "GET",
+    "auth": "api_key",
+    "meter": {
+      "action": "places_v1",
+      "feature": "places",
+      "credits": 0.4
+    },
+    "npmOperation": "placesV1QueryAutocomplete",
+    "mcpTool": "places_v1_query_autocomplete",
+    "webOperation": null,
+    "minTier": "free",
+    "summary": "Query predictions (places and search phrases) for a partial input (Places Legacy-compatible).",
+    "cliCommand": "places-v1-query-autocomplete",
+    "params": [
+      {
+        "name": "input",
+        "in": "query",
+        "type": "string",
+        "required": true,
+        "example": "pizza near Wie",
+        "description": "Partial text typed so far"
+      },
+      {
+        "name": "location",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "example": "48.2082,16.3738",
+        "description": "Bias predictions around lat,lng"
+      },
+      {
+        "name": "radius",
+        "in": "query",
+        "type": "integer",
+        "required": false,
+        "example": "10000",
+        "description": "Bias radius in metres"
+      },
+      {
+        "name": "language",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "example": "en",
+        "description": "Result language code"
+      }
+    ]
+  },
+  {
+    "id": "places_v2_search_text",
+    "path": "/places/v2/searchText",
+    "scope": "versioned",
+    "method": "POST",
+    "auth": "api_key",
+    "meter": {
+      "action": "places_v2",
+      "feature": "places",
+      "credits": 0.5
+    },
+    "npmOperation": "placesV2SearchText",
+    "mcpTool": "places_v2_search_text",
+    "webOperation": null,
+    "minTier": "free",
+    "summary": "Search places by free-text query (Places New-compatible searchText).",
+    "cliCommand": "places-v2-search-text",
+    "params": [
+      {
+        "name": "fields",
+        "in": "query",
+        "type": "string",
+        "required": true,
+        "example": "places.id,places.displayName,places.formattedAddress",
+        "description": "Field mask: comma list of fields to return, e.g. places.id,places.displayName"
+      },
+      {
+        "name": "textQuery",
+        "in": "body",
+        "type": "string",
+        "required": true,
+        "example": "coffee in Vienna",
+        "description": "Free-text search"
+      },
+      {
+        "name": "maxResultCount",
+        "in": "body",
+        "type": "integer",
+        "required": false,
+        "example": "10",
+        "description": "1-20 results per page"
+      },
+      {
+        "name": "languageCode",
+        "in": "body",
+        "type": "string",
+        "required": false,
+        "example": "en",
+        "description": "Result language code"
+      },
+      {
+        "name": "regionCode",
+        "in": "body",
+        "type": "string",
+        "required": false,
+        "example": "AT",
+        "description": "CLDR region code"
+      },
+      {
+        "name": "includedType",
+        "in": "body",
+        "type": "string",
+        "required": false,
+        "example": "cafe",
+        "description": "Restrict to one place type"
+      },
+      {
+        "name": "openNow",
+        "in": "body",
+        "type": "boolean",
+        "required": false,
+        "example": "true",
+        "description": "Only places open now"
+      },
+      {
+        "name": "locationBias",
+        "in": "body",
+        "type": "object",
+        "required": false,
+        "example": "{\"circle\":{\"center\":{\"latitude\":48.2082,\"longitude\":16.3738},\"radius\":2000}}",
+        "description": "Prefer results inside this circle or rectangle"
+      },
+      {
+        "name": "locationRestriction",
+        "in": "body",
+        "type": "object",
+        "required": false,
+        "example": "{\"rectangle\":{\"low\":{\"latitude\":48.1,\"longitude\":16.2},\"high\":{\"latitude\":48.3,\"longitude\":16.5}}}",
+        "description": "Only results inside this rectangle"
+      },
+      {
+        "name": "pageToken",
+        "in": "body",
+        "type": "string",
+        "required": false,
+        "example": "",
+        "description": "nextPageToken from a previous page"
+      }
+    ]
+  },
+  {
+    "id": "places_v2_search_nearby",
+    "path": "/places/v2/searchNearby",
+    "scope": "versioned",
+    "method": "POST",
+    "auth": "api_key",
+    "meter": {
+      "action": "places_v2",
+      "feature": "places",
+      "credits": 0.5
+    },
+    "npmOperation": "placesV2SearchNearby",
+    "mcpTool": "places_v2_search_nearby",
+    "webOperation": null,
+    "minTier": "free",
+    "summary": "List places inside a circle, filtered by type (Places New-compatible searchNearby).",
+    "cliCommand": "places-v2-search-nearby",
+    "params": [
+      {
+        "name": "fields",
+        "in": "query",
+        "type": "string",
+        "required": true,
+        "example": "places.id,places.displayName,places.formattedAddress",
+        "description": "Field mask: comma list of fields to return, e.g. places.id,places.displayName"
+      },
+      {
+        "name": "locationRestriction",
+        "in": "body",
+        "type": "object",
+        "required": true,
+        "example": "{\"circle\":{\"center\":{\"latitude\":48.2082,\"longitude\":16.3738},\"radius\":1000}}",
+        "description": "Circle to search inside"
+      },
+      {
+        "name": "includedTypes",
+        "in": "body",
+        "type": "array",
+        "required": false,
+        "example": "[\"restaurant\"]",
+        "description": "Place types to include"
+      },
+      {
+        "name": "excludedTypes",
+        "in": "body",
+        "type": "array",
+        "required": false,
+        "example": "[\"fast_food_restaurant\"]",
+        "description": "Place types to exclude"
+      },
+      {
+        "name": "maxResultCount",
+        "in": "body",
+        "type": "integer",
+        "required": false,
+        "example": "10",
+        "description": "1-20 results"
+      },
+      {
+        "name": "rankPreference",
+        "in": "body",
+        "type": "string",
+        "required": false,
+        "example": "POPULARITY",
+        "description": "POPULARITY or DISTANCE"
+      },
+      {
+        "name": "languageCode",
+        "in": "body",
+        "type": "string",
+        "required": false,
+        "example": "en",
+        "description": "Result language code"
+      },
+      {
+        "name": "regionCode",
+        "in": "body",
+        "type": "string",
+        "required": false,
+        "example": "AT",
+        "description": "CLDR region code"
+      }
+    ]
+  },
+  {
+    "id": "places_v2_autocomplete",
+    "path": "/places/v2/autocomplete",
+    "scope": "versioned",
+    "method": "POST",
+    "auth": "api_key",
+    "meter": {
+      "action": "places_v2",
+      "feature": "places",
+      "credits": 0.5
+    },
+    "npmOperation": "placesV2Autocomplete",
+    "mcpTool": "places_v2_autocomplete",
+    "webOperation": null,
+    "minTier": "free",
+    "summary": "Place and query predictions for a partial input (Places New-compatible autocomplete).",
+    "cliCommand": "places-v2-autocomplete",
+    "params": [
+      {
+        "name": "input",
+        "in": "body",
+        "type": "string",
+        "required": true,
+        "example": "Stephansp",
+        "description": "Partial text typed so far"
+      },
+      {
+        "name": "locationBias",
+        "in": "body",
+        "type": "object",
+        "required": false,
+        "example": "{\"circle\":{\"center\":{\"latitude\":48.2082,\"longitude\":16.3738},\"radius\":5000}}",
+        "description": "Prefer predictions inside this area"
+      },
+      {
+        "name": "includedPrimaryTypes",
+        "in": "body",
+        "type": "array",
+        "required": false,
+        "example": "[\"restaurant\"]",
+        "description": "Up to 5 primary types to include"
+      },
+      {
+        "name": "includedRegionCodes",
+        "in": "body",
+        "type": "array",
+        "required": false,
+        "example": "[\"at\"]",
+        "description": "Up to 15 region codes to include"
+      },
+      {
+        "name": "languageCode",
+        "in": "body",
+        "type": "string",
+        "required": false,
+        "example": "en",
+        "description": "Result language code"
+      },
+      {
+        "name": "regionCode",
+        "in": "body",
+        "type": "string",
+        "required": false,
+        "example": "AT",
+        "description": "CLDR region code"
+      },
+      {
+        "name": "sessionToken",
+        "in": "body",
+        "type": "string",
+        "required": false,
+        "example": "",
+        "description": "Session token grouping keystrokes"
+      }
+    ]
+  },
+  {
+    "id": "places_v2_details",
+    "path": "/places/v2/details/{place_id}",
+    "scope": "versioned",
+    "method": "GET",
+    "auth": "api_key",
+    "meter": {
+      "action": "places_v2",
+      "feature": "places",
+      "credits": 0.5
+    },
+    "npmOperation": "placesV2Details",
+    "mcpTool": "places_v2_details",
+    "webOperation": null,
+    "minTier": "free",
+    "summary": "Get full details for one place by ID (Places New-compatible place details).",
+    "cliCommand": "places-v2-details",
+    "params": [
+      {
+        "name": "place_id",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "example": "ChIJN1t_tDeuEmsRUsoyG83frY4",
+        "description": "Place ID from a search result"
+      },
+      {
+        "name": "fields",
+        "in": "query",
+        "type": "string",
+        "required": true,
+        "example": "id,displayName,formattedAddress,internationalPhoneNumber,websiteUri,rating",
+        "description": "Field mask: comma list of fields to return, e.g. id,displayName"
+      },
+      {
+        "name": "languageCode",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "example": "en",
+        "description": "Result language code"
+      },
+      {
+        "name": "regionCode",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "example": "AT",
+        "description": "CLDR region code"
+      },
+      {
+        "name": "sessionToken",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "example": "",
+        "description": "Autocomplete session token"
+      }
+    ]
+  },
+  {
+    "id": "social_snapshot",
+    "path": "/social/snapshot",
+    "scope": "versioned",
+    "method": "GET",
+    "auth": "api_key",
+    "meter": {
+      "action": "social_snapshot",
+      "feature": "social",
+      "credits": 1
+    },
+    "npmOperation": "socialSnapshotIndex",
+    "mcpTool": "social_snapshot",
+    "webOperation": null,
+    "minTier": "enterprise",
+    "summary": "The social snapshot manifest: collected date, window, and per-platform accounts with item and transcript counts.",
+    "cliCommand": "social-snapshot",
+    "params": []
+  },
+  {
+    "id": "social_snapshot_account",
+    "path": "/social/snapshot/{platform}/{account}",
+    "scope": "versioned",
+    "method": "GET",
+    "auth": "api_key",
+    "meter": {
+      "action": "social_snapshot_account",
+      "feature": "social",
+      "credits": 2
+    },
+    "npmOperation": "socialSnapshotAccount",
+    "mcpTool": "social_snapshot_account",
+    "webOperation": null,
+    "minTier": "enterprise",
+    "summary": "One account's full social snapshot records: every item with engagement metrics and transcript text.",
+    "cliCommand": "social-snapshot-account",
+    "params": [
+      {
+        "name": "platform",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "example": "youtube",
+        "description": "Platform: tiktok, youtube, instagram or binance"
+      },
+      {
+        "name": "account",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "example": "@Bankless",
+        "description": "Account handle exactly as the manifest lists it"
+      }
+    ]
+  },
+  {
+    "id": "social_snapshot_csv",
+    "path": "/social/snapshot.csv",
+    "scope": "versioned",
+    "method": "GET",
+    "auth": "api_key",
+    "meter": {
+      "action": "social_snapshot_csv",
+      "feature": "social",
+      "credits": 5
+    },
+    "npmOperation": "socialSnapshotCsv",
+    "mcpTool": null,
+    "webOperation": null,
+    "minTier": "enterprise",
+    "summary": "Every item in the social snapshot as one CSV document (platform, account, engagement metrics, transcript flag, URL).",
+    "cliCommand": "social-snapshot-csv",
+    "params": []
   }
 ];
 
@@ -1516,7 +2704,8 @@ export const CUSTOMER_API_TIER_MATRIX = Object.freeze(
     "label": "Free",
     "features": [
       "search",
-      "tech"
+      "tech",
+      "places"
     ],
     "regex": false,
     "result_depth": 50,
@@ -1531,11 +2720,11 @@ export const CUSTOMER_API_TIER_MATRIX = Object.freeze(
     "features": [
       "search",
       "tech",
-      "export"
+      "places"
     ],
     "regex": true,
     "result_depth": 2500,
-    "export_rows": 5000,
+    "export_rows": 0,
     "rate_per_min": 60,
     "monthly_credits": 2500,
     "price_usd_month": 19
@@ -1546,13 +2735,13 @@ export const CUSTOMER_API_TIER_MATRIX = Object.freeze(
     "features": [
       "search",
       "tech",
-      "export",
       "profile",
-      "owner_graph"
+      "owner_graph",
+      "places"
     ],
     "regex": true,
     "result_depth": 50000,
-    "export_rows": 50000,
+    "export_rows": 0,
     "rate_per_min": 120,
     "monthly_credits": 12000,
     "price_usd_month": 79
@@ -1563,14 +2752,14 @@ export const CUSTOMER_API_TIER_MATRIX = Object.freeze(
     "features": [
       "search",
       "tech",
-      "export",
       "profile",
       "owner_graph",
-      "emails"
+      "emails",
+      "places"
     ],
     "regex": true,
     "result_depth": null,
-    "export_rows": 500000,
+    "export_rows": 0,
     "rate_per_min": 300,
     "monthly_credits": 35000,
     "price_usd_month": 199
@@ -1579,13 +2768,15 @@ export const CUSTOMER_API_TIER_MATRIX = Object.freeze(
     "tier": "enterprise",
     "label": "Enterprise",
     "features": [
-      "search",
-      "tech",
+      "emails",
       "export",
-      "profile",
       "owner_graph",
+      "places",
+      "profile",
+      "search",
       "shop_catalog",
-      "emails"
+      "social",
+      "tech"
     ],
     "regex": true,
     "result_depth": null,
@@ -1602,7 +2793,7 @@ export const TIER_ORDER = Object.freeze(["free","solo","pro","scale","enterprise
 
 // Published pricing constants (credit price, top-up bundle, overage rate for rows beyond a
 // plan's result depth). The gateway cross-checks them against meter.rs at registry init.
-export const CUSTOMER_API_PRICING = Object.freeze({"credit_usd":0.01,"topup":{"usd":10,"credits":1000},"overage_credits_per_100_rows":1,"regex_search_surcharge_credits":5});
+export const CUSTOMER_API_PRICING = Object.freeze({"credit_usd":0.01,"topup":{"usd":10,"credits":1000},"overage_credits_per_100_rows":1,"regex_search_surcharge_credits":5,"email_filter_surcharge_credits":5});
 
 export const CUSTOMER_API_KEY_ROUTE_IDS = Object.freeze(
   routeList.filter((route) => route.auth === "api_key").map((route) => route.id),
@@ -1634,4 +2825,55 @@ export function customerApiPath(id, params = {}) {
   });
   if (/\{[^}]+\}/.test(path)) throw new Error(`unresolved path parameter for ${id}`);
   return path;
+}
+
+// Params that hold a list of codes (country=DE,AT). Each accepts a comma list or an array: a
+// query string carries the comma list the gateway parses, a JSON body the array it reads there.
+export const LIST_PARAM_NAMES = Object.freeze(["country"]);
+
+export function isListParam(param) {
+  return LIST_PARAM_NAMES.includes(param?.name) && (param?.type ?? "string") === "string";
+}
+
+// Turn a raw value (a CLI flag, a form field, an MCP argument) into the JSON value its param
+// type declares. Non-string values pass through unchanged; strings are parsed by type.
+export function coerceParam(param, raw) {
+  if (raw === undefined || raw === null) return raw;
+  if (isListParam(param) && (typeof raw === "string" || Array.isArray(raw))) {
+    const items = (Array.isArray(raw) ? raw : raw.split(","))
+      .map((item) => String(item).trim())
+      .filter(Boolean);
+    if (items.length === 0) return undefined;
+    return param.in === "body" ? items : items.join(",");
+  }
+  if (typeof raw !== "string") return raw;
+  const type = param?.type ?? "string";
+  const label = param?.name ?? "param";
+  if (type === "integer" || type === "number") {
+    const value = raw.trim() === "" ? Number.NaN : Number(raw);
+    if (!Number.isFinite(value) || (type === "integer" && !Number.isInteger(value))) {
+      throw new Error(`${label} must be ${type === "integer" ? "an integer" : "a number"}`);
+    }
+    return value;
+  }
+  if (type === "boolean") {
+    const value = raw.trim().toLowerCase();
+    if (value === "true" || value === "1") return true;
+    if (value === "false" || value === "0") return false;
+    throw new Error(`${label} must be true or false`);
+  }
+  if (type === "array" || type === "object") {
+    let value;
+    try {
+      value = JSON.parse(raw);
+    } catch {
+      throw new Error(`${label} must be JSON (${type})`);
+    }
+    const ok = type === "array"
+      ? Array.isArray(value)
+      : value !== null && typeof value === "object" && !Array.isArray(value);
+    if (!ok) throw new Error(`${label} must be a JSON ${type}`);
+    return value;
+  }
+  return raw;
 }

@@ -14,6 +14,7 @@ import {
   creditsFor,
   customerApiPath,
   minTierFor,
+  withNextCall,
 } from '../src/index.js';
 
 const apiKeyRoutes = Object.values(CUSTOMER_API_ROUTES).filter((r) => r.auth === 'api_key');
@@ -121,6 +122,30 @@ test('both gateway error envelopes are parsed', async () => {
   }
 });
 
+test('typed and body params are split by where they travel', async () => {
+  const calls = [];
+  const original = globalThis.fetch;
+  globalThis.fetch = async (url, init) => {
+    calls.push({ url: new URL(String(url)), init });
+    return new Response('{}', { status: 200 });
+  };
+  try {
+    for (const route of npmRoutes.filter((r) => r.method === 'POST' && (r.params ?? []).some((p) => p.in === 'body'))) {
+      const args = Object.fromEntries(route.params.filter((p) => p.required).map((p) => [p.name, p.example]));
+      await Api[route.npmOperation]({ baseUrl: 'https://example.test', apiKey: 'k' }, args);
+      const call = calls.at(-1);
+      assert.equal(call.init.method, 'POST', route.id);
+      const body = JSON.parse(call.init.body);
+      for (const param of route.params.filter((p) => p.required)) {
+        if (param.in === 'body') assert.ok(param.name in body, `${route.id} body.${param.name}`);
+        if (param.in === 'query') assert.ok(call.url.searchParams.has(param.name), `${route.id} ?${param.name}`);
+      }
+    }
+  } finally {
+    globalThis.fetch = original;
+  }
+});
+
 test('a non-2xx becomes an ApiError carrying the gateway code', async () => {
   const original = globalThis.fetch;
   globalThis.fetch = async () =>
@@ -132,5 +157,91 @@ test('a non-2xx becomes an ApiError carrying the gateway code', async () => {
     );
   } finally {
     globalThis.fetch = original;
+  }
+});
+
+// A source search is a durable job: GET /search answers 202 with a queued job, never rows. These
+// replay the gateway's job lifecycle; an operation that returned the queued job would fail them.
+const cfg = { baseUrl: 'https://example.test', apiKey: 'k' };
+const noWait = async () => {};
+
+/** Answer each request with the next [status, body], recording the URLs asked for. */
+function replay(replies) {
+  const urls = [];
+  const original = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    urls.push(new URL(String(url)));
+    const [status, body] = replies.shift() ?? [500, { error: 'unexpected request', code: 'TEST' }];
+    return new Response(JSON.stringify(body), { status });
+  };
+  return { urls, restore: () => { globalThis.fetch = original; } };
+}
+
+test('searchSource follows the job to its first results page', async () => {
+  const { urls, restore } = replay([
+    [202, { status: 'queued', search_id: 'job1' }],
+    [200, { status: 'running', search_id: 'job1' }],
+    [200, { status: 'completed', search_id: 'job1' }],
+    [200, { search_id: 'job1', results: [{ domain: 'a.com' }], has_more: true, cursor: 'c1' }],
+  ]);
+  try {
+    const page = await Api.searchSource(cfg, { q: 'abc', country: ['DE', 'AT'] }, { sleep: noWait });
+    assert.deepEqual(page.results, [{ domain: 'a.com' }]);
+    assert.equal(urls[0].pathname, '/api/v1/search');
+    assert.equal(urls[0].searchParams.get('country'), 'DE,AT', 'a country array travels as a comma list');
+    assert.equal(urls[1].pathname, '/api/v1/searches/job1');
+    assert.equal(urls[3].pathname, '/api/v1/searches/job1/results');
+    assert.deepEqual(withNextCall(page, 'get_search_results').next_call, {
+      tool: 'get_search_results', arguments: { id: 'job1', cursor: 'c1' },
+    });
+  } finally {
+    restore();
+  }
+});
+
+test('a bounded wait returns the job id to read later instead of failing', async () => {
+  const { restore } = replay([[202, { status: 'queued', search_id: 'job2' }]]);
+  try {
+    const out = await Api.searchSource(cfg, { q: 'abc' }, { waitMs: 0, sleep: noWait });
+    assert.equal(out.pending, true);
+    assert.equal(out.search_id, 'job2');
+    assert.deepEqual(withNextCall(out, 'get_search_results').next_call.arguments, { id: 'job2' });
+  } finally {
+    restore();
+  }
+});
+
+test('a failed job throws its failure code', async () => {
+  const { restore } = replay([
+    [202, { status: 'queued', search_id: 'job3' }],
+    [200, { status: 'failed', search_id: 'job3', failure: { code: 'SEARCH_TIME_LIMIT', message: 'no match in time' } }],
+  ]);
+  try {
+    await assert.rejects(
+      () => Api.searchSource(cfg, { q: 'abc' }, { sleep: noWait }),
+      (error) => error instanceof ApiError && error.code === 'SEARCH_TIME_LIMIT',
+    );
+  } finally {
+    restore();
+  }
+});
+
+test('searchResults reads a page by id and cursor, waiting while the job runs', async () => {
+  const { urls, restore } = replay([
+    [409, { error: 'results are not ready', code: 'RESULTS_NOT_READY', retryable: true }],
+    [200, { status: 'running', search_id: 'job4' }],
+    [200, { status: 'completed', search_id: 'job4' }],
+    [200, { search_id: 'job4', results: [{ domain: 'b.com' }], has_more: false, cursor: null }],
+  ]);
+  try {
+    const page = await Api.searchResults(cfg, { id: 'job4', cursor: 'c9', limit: '20' }, { sleep: noWait });
+    assert.deepEqual(page.results, [{ domain: 'b.com' }]);
+    assert.equal(urls[0].pathname, '/api/v1/searches/job4/results');
+    assert.equal(urls[0].searchParams.get('cursor'), 'c9');
+    assert.equal(urls[0].searchParams.get('limit'), '20');
+    assert.equal(urls.at(-1).pathname, '/api/v1/searches/job4/results');
+    assert.equal(withNextCall(page, 'get_search_results').next_call, undefined, 'the last page names no next call');
+  } finally {
+    restore();
   }
 });
