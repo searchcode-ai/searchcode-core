@@ -22,15 +22,11 @@ jobs:
         with:
           node-version: '22'
           registry-url: 'https://registry.npmjs.org'
-      # npm Trusted Publishing authenticates this workflow by its OIDC identity, so no token is
-      # needed. It cannot be used for a package's FIRST publish: a trusted publisher is configured
-      # on the package's settings page, which does not exist until the package has been published
-      # once. NPM_TOKEN covers that first release only; once trusted publishing is registered the
-      # secret is deleted and this falls back to OIDC automatically.
+      # npm Trusted Publishing authenticates this workflow by its OIDC identity: the trusted
+      # publisher (npm trust github <pkg> --file publish.yml --repo <repo> --allow-publish)
+      # authorizes this exact repository and workflow, so no long-lived npm token is needed.
       # Requires npm 11.5.1+, newer than the version bundled with the Node 22 runner.
       - run: npm install -g npm@latest
       - run: npm install
       - run: npm test
       - run: npm publish --access public
-        env:
-          NPM_CONFIG_LOGLEVEL: verbose
