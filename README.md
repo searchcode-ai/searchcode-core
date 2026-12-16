@@ -80,9 +80,9 @@ which cost no credits.
 | `placesV2SearchNearby` | 0.5 | Free | List places inside a circle, filtered by type (Places New-compatible searchNearby). |
 | `placesV2Autocomplete` | 0.5 | Free | Place and query predictions for a partial input (Places New-compatible autocomplete). |
 | `placesV2Details` | 0.5 | Free | Get full details for one place by ID (Places New-compatible place details). |
-| `socialSnapshotIndex` | 1 | Enterprise | The social snapshot manifest: collected date, window, and per-platform accounts with item and transcript counts. |
-| `socialSnapshotAccount` | 2 | Enterprise | One account's full social snapshot records: every item with engagement metrics and transcript text. |
-| `socialSnapshotCsv` | 5 | Enterprise | Every item in the social snapshot as one CSV document (platform, account, engagement metrics, transcript flag, URL). |
+| `socialSnapshotIndex` | 1 | Enterprise | The social snapshot manifest: collected date, window, per-platform accounts with item, transcript and transcript-source counts, plus TikTok keyword-search and hashtag discovery samples. |
+| `socialSnapshotAccount` | 2 | Enterprise | One account's full social snapshot records: every item with engagement metrics and transcript text or a video source for external speech-to-text. |
+| `socialSnapshotCsv` | 5 | Enterprise | Every item in the social snapshot as one CSV document (platform, account, engagement metrics, transcript, transcript source, URL). |
 
 ## Errors
 

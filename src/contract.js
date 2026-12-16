@@ -88,12 +88,28 @@ const routeList = [
         "description": "ISO country codes from hosting/ccTLD data; matches any listed country (CH = Switzerland, DE = Germany, PL = Poland)."
       },
       {
+        "name": "max_results",
+        "in": "query",
+        "type": "integer",
+        "required": false,
+        "example": "200000",
+        "description": "Raise the job's result cap past your plan's depth (Solo+; rows past the depth are priced per page when served)"
+      },
+      {
         "name": "limit",
         "in": "query",
         "type": "integer",
         "required": false,
         "example": "50",
-        "description": "Job page size (1-500, at most 10 on Free). Follow the results cursor for subsequent pages."
+        "description": "Page size, clamped by tier result depth"
+      },
+      {
+        "name": "offset",
+        "in": "query",
+        "type": "integer",
+        "required": false,
+        "example": "0",
+        "description": "Rank-ordered offset"
       }
     ]
   },
@@ -140,12 +156,20 @@ const routeList = [
         "description": "ISO country codes from hosting/ccTLD data; matches any listed country (CH = Switzerland, DE = Germany, PL = Poland). Send a JSON array in API requests."
       },
       {
+        "name": "max_results",
+        "in": "body",
+        "type": "integer",
+        "required": false,
+        "example": "200000",
+        "description": "Raise the job's result cap past your plan's depth (Solo+; rows past the depth are priced per page when served)"
+      },
+      {
         "name": "page_size",
         "in": "body",
         "type": "integer",
         "required": false,
         "example": "50",
-        "description": "Job page size (1-500, at most 10 on Free). Follow the results cursor for subsequent pages."
+        "description": "1-500, clamped by tier result depth"
       }
     ]
   },
@@ -353,7 +377,7 @@ const routeList = [
         "type": "string",
         "required": false,
         "example": "Google Tag Manager",
-        "description": "Technology name in any case, or its slug; lists the sites whose homepage uses it, and says so with list_basis \"homepage\" (\"any_page\" while the homepage index is still being filled: then any crawled page counts). total_sites counts the listed sites, tech_pages each site's crawled pages with it. An unknown one is a 404 UNKNOWN_TECHNOLOGY listing close matches in suggestions, and is not charged"
+        "description": "Technology name in any case, or its slug; lists the sites whose homepage uses it, and says so with list_basis \"homepage\" (\"any_page\" while the homepage index is still being filled: then any crawled page counts). total_sites counts the listed sites, tech_pages each site's crawled pages with it (as of the last page count; null for a site first seen since). An unknown one is a 404 UNKNOWN_TECHNOLOGY listing close matches in suggestions, and is not charged"
       },
       {
         "name": "name_slug",
@@ -2629,7 +2653,7 @@ const routeList = [
     "mcpTool": "social_snapshot",
     "webOperation": null,
     "minTier": "enterprise",
-    "summary": "The social snapshot manifest: collected date, window, and per-platform accounts with item and transcript counts.",
+    "summary": "The social snapshot manifest: collected date, window, per-platform accounts with item, transcript and transcript-source counts, plus TikTok keyword-search and hashtag discovery samples.",
     "cliCommand": "social-snapshot",
     "params": []
   },
@@ -2648,7 +2672,7 @@ const routeList = [
     "mcpTool": "social_snapshot_account",
     "webOperation": null,
     "minTier": "enterprise",
-    "summary": "One account's full social snapshot records: every item with engagement metrics and transcript text.",
+    "summary": "One account's full social snapshot records: every item with engagement metrics and transcript text or a video source for external speech-to-text.",
     "cliCommand": "social-snapshot-account",
     "params": [
       {
@@ -2684,7 +2708,7 @@ const routeList = [
     "mcpTool": null,
     "webOperation": null,
     "minTier": "enterprise",
-    "summary": "Every item in the social snapshot as one CSV document (platform, account, engagement metrics, transcript flag, URL).",
+    "summary": "Every item in the social snapshot as one CSV document (platform, account, engagement metrics, transcript, transcript source, URL).",
     "cliCommand": "social-snapshot-csv",
     "params": []
   }
@@ -2768,15 +2792,15 @@ export const CUSTOMER_API_TIER_MATRIX = Object.freeze(
     "tier": "enterprise",
     "label": "Enterprise",
     "features": [
-      "emails",
-      "export",
-      "owner_graph",
-      "places",
-      "profile",
       "search",
+      "tech",
+      "export",
+      "profile",
+      "owner_graph",
       "shop_catalog",
-      "social",
-      "tech"
+      "emails",
+      "places",
+      "social"
     ],
     "regex": true,
     "result_depth": null,
